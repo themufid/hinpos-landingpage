@@ -1,5 +1,5 @@
 // Penyimpan dan pengirim lisensi HINPOS (folder web/ di source code aplikasi).
-const LICENSE_SERVER = process.env.HINPOS_LICENSE_SERVER || 'https://hinpos.hinaitech.com'
+const LICENSE_SERVER = process.env.HINPOS_LICENSE_SERVER || 'https://pos.hinaitech.com'
 
 const privatePage = [
   { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
