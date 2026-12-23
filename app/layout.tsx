@@ -1,32 +1,50 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
+import localFont from 'next/font/local'
 import './globals.css'
 
+const archivo = localFont({
+  src: './fonts/archivo.woff2',
+  weight: '100 900',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  variable: '--font-archivo',
+  display: 'swap',
+})
+
+const deskripsi = 'Aplikasi kasir untuk warung, kafe, toko, laundry, bengkel, salon, dan semua jenis usaha. Unduh untuk Windows dan Android. Lifetime Rp 2.500.000, sekali bayar.'
+
 export const metadata: Metadata = {
-  title: 'HINPOS - Aplikasi Kasir & Manajemen Bisnis | HINAI Tech',
-  description: 'HINPOS adalah aplikasi kasir dan manajemen bisnis untuk toko retail, F&B, UMKM, restoran, cafe, dan bisnis lokal. Mulai dengan Starter gratis.',
-  keywords: ['aplikasi kasir', 'software kasir', 'POS Indonesia', 'aplikasi POS', 'kasir toko', 'kasir restoran', 'kasir cafe', 'aplikasi kasir UMKM', 'manajemen bisnis', 'HINPOS', 'HINAI Tech'],
+  metadataBase: new URL('https://pos.hinaitech.com'),
+  title: 'HINPOS: aplikasi kasir untuk semua jenis usaha',
+  description: deskripsi,
+  keywords: ['aplikasi kasir', 'aplikasi kasir UMKM', 'aplikasi kasir offline', 'aplikasi kasir sekali bayar', 'POS Indonesia', 'kasir warung', 'kasir kafe', 'kasir laundry', 'kasir bengkel', 'HINPOS', 'HINAI Tech'],
   generator: 'HINAI Tech',
+  alternates: { canonical: '/' },
   openGraph: {
-    title: 'HINPOS - Kasir lebih praktis. Bisnis lebih terkontrol.',
-    description: 'Kelola transaksi, stok, pembayaran, dan laporan dalam satu aplikasi.',
+    title: 'HINPOS: aplikasi kasir untuk semua jenis usaha',
+    description: deskripsi,
     type: 'website',
     locale: 'id_ID',
-    siteName: 'HINPOS by HINAI Tech',
+    siteName: 'HINPOS',
+    images: [{ url: '/bagikan.jpg', width: 1200, height: 630 }],
   },
-  icons: {
-    icon: [{ url: '/icon.png', media: '(prefers-color-scheme: light)' }, { url: '/icon.png', media: '(prefers-color-scheme: dark)' }, { url: '/icon.svg', type: 'image/svg+xml' }],
-    apple: '/icon.png',
-  },
+  icons: { icon: '/icon.png', apple: '/icon.png' },
 }
 
 export const viewport: Viewport = {
   colorScheme: 'light',
-  themeColor: '#07111f',
+  themeColor: '#223a86',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="id"><body className="antialiased">{children}{process.env.NODE_ENV === 'production' && <Analytics />}</body></html>
+  return (
+    <html lang="id" className={archivo.variable}>
+      <body>
+        {children}
+        {process.env.NODE_ENV === 'production' && <Analytics />}
+      </body>
+    </html>
+  )
 }
