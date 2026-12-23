@@ -1,17 +1,17 @@
-/** Ganti VERSI setiap ada rilis baru, setelah berkasnya diunggah ke GitHub Releases. */
-const VERSI = '2.3.0'
-const RILIS = `https://github.com/themufid/hinpos-landingpage/releases/download/v${VERSI}`
+/** Setiap ada rilis baru: taruh kedua Setup.exe di folder unduhan, ganti VERSI, lalu push. */
+const VERSI = '2.3.1'
+const FOLDER = 'https://raw.githubusercontent.com/themufid/hinpos-landingpage/main/unduhan'
 
 /** Berkas di balik alamat /unduh/... */
 export const berkas = {
-  windows: `${RILIS}/HINPOS-Setup-${VERSI}.exe`,
-  'windows-lama': `${RILIS}/HINPOS-Setup-${VERSI}-Windows7.exe`,
+  windows: `${FOLDER}/HINPOS-Setup-${VERSI}.exe`,
+  'windows-lama': `${FOLDER}/HINPOS-Setup-${VERSI}-Windows7.exe`,
 }
 
 export const unduhan = {
   versi: VERSI,
-  windows: { url: '/unduh/windows', ukuran: '97 MB' },
-  windowsLama: { url: '/unduh/windows-lama', ukuran: '154 MB' },
+  windows: { url: '/unduh/windows', ukuran: '90 MB' },
+  windowsLama: { url: '/unduh/windows-lama', ukuran: '70 MB' },
   android: { url: 'https://play.google.com/store/apps/details?id=com.hinaitech.pos' },
 }
 

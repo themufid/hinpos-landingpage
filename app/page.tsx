@@ -31,7 +31,7 @@ export default function Page() {
               <p>Dari warung sampai bengkel, dari kafe sampai laundry. HINPOS mencatat penjualan, stok, dan laporan di komputer Anda, dan bisa dibuka dari HP.</p>
               <div className="aksi">
                 <TombolUnduh />
-                <a className="tombol garis" href={unduhan.android.url} target="_blank" rel="noopener noreferrer">Android di Play Store</a>
+                <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer">Tanya lewat WhatsApp</a>
               </div>
               <p className="kecil">Versi {unduhan.versi}, gratis diunduh, aktif setelah lisensi dibayar.</p>
               <ul className="edisi">
