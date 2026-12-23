@@ -1,11 +1,18 @@
-/** Ganti bagian ini setiap ada rilis baru, setelah berkasnya diunggah ke GitHub Releases. */
-const VERSI = '2.2.4'
+/** Ganti VERSI setiap ada rilis baru, setelah berkasnya diunggah ke GitHub Releases. */
+const VERSI = '2.3.0'
 const RILIS = `https://github.com/themufid/hinpos-landingpage/releases/download/v${VERSI}`
+
+/** Berkas di balik alamat /unduh/... */
+export const berkas = {
+  windows: `${RILIS}/HINPOS-Setup-${VERSI}.exe`,
+  'windows-lama': `${RILIS}/HINPOS-Setup-${VERSI}-Windows7.exe`,
+}
 
 export const unduhan = {
   versi: VERSI,
-  windows: { url: `${RILIS}/HINPOS-Setup-${VERSI}.exe`, ukuran: '97 MB' },
-  android: { url: `${RILIS}/HINPOS-Android-${VERSI}.apk`, ukuran: '4 MB' },
+  windows: { url: '/unduh/windows', ukuran: '97 MB' },
+  windowsLama: { url: '/unduh/windows-lama', ukuran: '154 MB' },
+  android: { url: 'https://play.google.com/store/apps/details?id=com.hinaitech.pos' },
 }
 
 export const HARGA = 'Rp 2.500.000'
@@ -102,6 +109,7 @@ export const layar = [
 ]
 
 export const tanya: [string, string][] = [
+  ['Komputer dan HP seperti apa yang bisa dipakai?', 'Windows 7, 8, 8.1, 10, dan 11. Untuk Windows 7, 8, 8.1, atau Windows 32-bit ada installer tersendiri dengan fitur yang sama. HP Android mulai versi 5.1, dan iPhone lewat Safari.'],
   ['Apakah unduhannya gratis?', 'Ya, siapa pun bisa mengunduh dan memasangnya. Untuk dipakai berjualan, aplikasi perlu diaktifkan dengan lisensi yang dibayar sekali.'],
   ['Usaha saya bukan toko atau rumah makan. Bisa pakai?', 'Bisa. Jasa seperti laundry, salon, bengkel, atau fotokopi dicatat sebagai produk tanpa stok. Barang dan jasa bisa masuk dalam satu nota.'],
   ['Apakah semua fitur tampil sekaligus?', 'Saat membuat toko, Anda memilih jenis usahanya. Usaha makanan mendapat menu meja dan dapur, sedangkan usaha barang mendapat menu pembelian, barcode, dan stok opname. Fitur lainnya tampil untuk semua.'],

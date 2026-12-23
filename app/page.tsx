@@ -1,17 +1,9 @@
 import { MejaKasir } from '@/components/meja-kasir'
+import { TombolUnduh } from '@/components/tombol-unduh'
 import { TurLayar } from '@/components/tur-layar'
 import { fitur, HARGA, tanya, unduhan, usaha, WA } from '@/lib/hinpos'
 
 const jumlahFitur = fitur.reduce((jumlah, kelompok) => jumlah + kelompok.isi.length, 0)
-
-function TombolUnduh() {
-  return (
-    <a className="tombol utama" href={unduhan.windows.url}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" /></svg>
-      Unduh untuk Windows
-    </a>
-  )
-}
 
 export default function Page() {
   return (
@@ -27,7 +19,7 @@ export default function Page() {
             <a href="#mulai">Cara mulai</a>
             <a href="#tanya">Tanya jawab</a>
           </nav>
-          <a className="tombol kecil" href={unduhan.windows.url}>Unduh</a>
+          <TombolUnduh kecil />
         </div>
       </header>
 
@@ -39,9 +31,14 @@ export default function Page() {
               <p>Dari warung sampai bengkel, dari kafe sampai laundry. HINPOS mencatat penjualan, stok, dan laporan di komputer Anda, dan bisa dibuka dari HP.</p>
               <div className="aksi">
                 <TombolUnduh />
-                <a className="tombol garis" href={unduhan.android.url}>Unduh untuk Android</a>
+                <a className="tombol garis" href={unduhan.android.url} target="_blank" rel="noopener noreferrer">Android di Play Store</a>
               </div>
-              <p className="kecil">Versi {unduhan.versi} untuk Windows 10 dan 11, {unduhan.windows.ukuran}. Gratis diunduh, aktif setelah lisensi dibayar. Aplikasi Android dipakai bersama komputer utama.</p>
+              <p className="kecil">Versi {unduhan.versi}, gratis diunduh, aktif setelah lisensi dibayar.</p>
+              <ul className="edisi">
+                <li><a href={unduhan.windows.url}>Windows 10 dan 11</a> ({unduhan.windows.ukuran})</li>
+                <li><a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1, atau 32-bit</a> ({unduhan.windowsLama.ukuran})</li>
+                <li>Android 5.1 ke atas, dipakai bersama komputer utama</li>
+              </ul>
             </div>
             <MejaKasir />
           </div>
@@ -49,7 +46,7 @@ export default function Page() {
 
         <section className="lebar bagian" id="layar">
           <h2>Ini tampilan aslinya</h2>
-          <p className="pengantar">Semua gambar diambil langsung dari HINPOS {unduhan.versi} dengan toko dan angka contoh.</p>
+          <p className="pengantar">Semua gambar diambil langsung dari HINPOS dengan toko dan angka contoh.</p>
           <TurLayar />
         </section>
 
@@ -138,7 +135,7 @@ export default function Page() {
       <footer>
         <div className="lebar">
           <p>HINPOS dibuat oleh <a href="https://hinaitech.com/">HINAI Tech</a>, PT Heroic Inovasi Nusantara.</p>
-          <p><a href={unduhan.windows.url}>Unduh Windows</a> <a href={unduhan.android.url}>Unduh Android</a> <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          <p><a href={unduhan.windows.url}>Windows 10 dan 11</a> <a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1</a> <a href={unduhan.android.url} target="_blank" rel="noopener noreferrer">Play Store</a> <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </div>
       </footer>
     </>

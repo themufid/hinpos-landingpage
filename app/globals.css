@@ -58,6 +58,10 @@ img { max-width: 100%; height: auto; }
 .hero-teks > p { margin-top: 22px; max-width: 38ch; color: #d7e0f7; font-size: 1.12rem; }
 .hero-teks > .kecil { font-size: 0.94rem; margin-top: 18px; }
 
+.edisi { margin: 10px 0 0; padding: 0; list-style: none; font-size: 0.94rem; color: #d7e0f7; }
+.edisi a { text-decoration: underline; display: inline-block; padding-block: 3px; color: #fff; font-weight: 650; text-underline-offset: 3px; }
+.edisi a:hover { color: var(--stabilo); }
+
 /* Adegan 3D. Semua ukuran memakai satuan --u supaya mengecil bersama. */
 .kasir3d { display: contents; }
 .panggung { --rx: 0deg; --ry: 0deg; position: relative; --u: clamp(0.5px, 0.0535vw + 0.2px, 0.97px); height: calc(600 * var(--u)); perspective: calc(1700 * var(--u)); perspective-origin: 50% 22%; }
