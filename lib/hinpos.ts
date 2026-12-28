@@ -1,7 +1,7 @@
 import type { NamaIkon } from '@/components/ikon'
 
 /** Setiap ada rilis baru: taruh kedua Setup.exe di folder unduhan, ganti VERSI, lalu push. */
-const VERSI = '2.5.1'
+const VERSI = '2.5.2'
 const FOLDER = 'https://raw.githubusercontent.com/themufid/hinpos-landingpage/main/unduhan'
 
 /** Berkas di balik alamat /unduh/... */
@@ -13,7 +13,7 @@ export const berkas = {
 
 export const unduhan = {
   versi: VERSI,
-  windows: { url: '/unduh/windows', ukuran: '92 MB' },
+  windows: { url: '/unduh/windows', ukuran: '91 MB' },
   windowsLama: { url: '/unduh/windows-lama', ukuran: '71 MB' },
   android: { url: '/unduh/android', ukuran: '4,5 MB' },
 }
