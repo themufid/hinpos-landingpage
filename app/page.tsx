@@ -135,7 +135,7 @@ export default function Page() {
       <footer>
         <div className="lebar">
           <p>HINPOS dibuat oleh <a href="https://hinaitech.com/">HINAI Tech</a>, PT Heroic Inovasi Nusantara.</p>
-          <p><a href={unduhan.windows.url}>Windows 10 dan 11</a> <a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1</a> <a href={unduhan.android.url} target="_blank" rel="noopener noreferrer">Play Store</a> <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          <p><a href={unduhan.windows.url}>Windows 10 dan 11</a> <a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1</a> <a href={unduhan.android.url}>Android (APK)</a> <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </div>
       </footer>
     </>

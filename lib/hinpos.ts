@@ -1,5 +1,5 @@
 /** Setiap ada rilis baru: taruh kedua Setup.exe di folder unduhan, ganti VERSI, lalu push. */
-const VERSI = '2.3.1'
+const VERSI = '2.5.1'
 const FOLDER = 'https://raw.githubusercontent.com/themufid/hinpos-landingpage/main/unduhan'
 
 /** Berkas di balik alamat /unduh/... */
@@ -10,9 +10,9 @@ export const berkas = {
 
 export const unduhan = {
   versi: VERSI,
-  windows: { url: '/unduh/windows', ukuran: '90 MB' },
-  windowsLama: { url: '/unduh/windows-lama', ukuran: '70 MB' },
-  android: { url: 'https://play.google.com/store/apps/details?id=com.hinaitech.pos' },
+  windows: { url: '/unduh/windows', ukuran: '92 MB' },
+  windowsLama: { url: '/unduh/windows-lama', ukuran: '71 MB' },
+  android: { url: 'https://hinpos.hinaitech.com/unduh/HINPOS-Android.apk' },
 }
 
 export const HARGA = 'Rp 2.500.000'
