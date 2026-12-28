@@ -3,7 +3,7 @@ import { MejaKasir } from '@/components/meja-kasir'
 import { Navigasi } from '@/components/navigasi'
 import { TombolUnduh } from '@/components/tombol-unduh'
 import { TurLayar } from '@/components/tur-layar'
-import { fitur, HARGA, tanya, unduhan, usaha, WA } from '@/lib/hinpos'
+import { fitur, HARGA, panduan, tanya, unduhan, usaha, WA } from '@/lib/hinpos'
 
 const jumlahFitur = fitur.reduce((jumlah, kelompok) => jumlah + kelompok.isi.length, 0)
 
@@ -124,6 +124,26 @@ export default function Page() {
           </ol>
         </section>
 
+        <section className="bagian panduan" id="panduan">
+          <div className="lebar">
+            <div>
+              <h2>Panduan lengkap untuk toko Anda</h2>
+              <p className="pengantar">Buku panduan {panduan.halaman} halaman dalam bentuk PDF. Langkahnya berurutan dan disertai gambar dari aplikasi aslinya, jadi pemilik dan kasir bisa mengikutinya sendiri.</p>
+              <ul>
+                {panduan.isi.map(([ikon, nama, teks]) => <li key={nama}><Ikon nama={ikon} /><span><strong>{nama}</strong>{teks}</span></li>)}
+              </ul>
+              <div className="aksi">
+                <a className="tombol nila" href={panduan.url} download><Ikon nama="unduh" />Unduh panduan (PDF)</a>
+                <a className="tombol garis" href={panduan.url} target="_blank" rel="noopener"><Ikon nama="panduan" />Baca di browser</a>
+              </div>
+              <p className="kecil">Gratis, {panduan.ukuran}. Bisa dicetak di kertas A4.</p>
+            </div>
+            <a className="panduan-lembar" href={panduan.url} target="_blank" rel="noopener" aria-label="Buka panduan toko HINPOS">
+              {['produk', 'kasir', 'sampul'].map((nama) => <img key={nama} src={`/panduan/${nama}.webp`} alt="" width={720} height={1018} loading="lazy" />)}
+            </a>
+          </div>
+        </section>
+
         <section className="lebar bagian tanya" id="tanya">
           <h2>Yang sering ditanyakan</h2>
           <div>{tanya.map(([soal, jawab]) => <details key={soal}><summary>{soal}</summary><p>{jawab}</p></details>)}</div>
@@ -143,7 +163,7 @@ export default function Page() {
       <footer>
         <div className="lebar">
           <p>© {new Date().getFullYear()} <a href="https://hinaitech.com/">HINAI Tech</a>, PT Heroic Inovasi Nusantara.</p>
-          <p><a href={unduhan.windows.url}>Windows 10 dan 11</a> <a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1</a> <a href={unduhan.android.url}>Android (APK)</a> <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
+          <p><a href={unduhan.windows.url}>Windows 10 dan 11</a> <a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1</a> <a href={unduhan.android.url}>Android (APK)</a> <a href="#panduan">Panduan</a> <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </div>
       </footer>
     </>

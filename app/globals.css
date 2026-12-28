@@ -191,7 +191,26 @@ img { max-width: 100%; height: auto; }
 .mulai li::before { content: counter(langkah); display: block; font-stretch: 125%; font-weight: 800; font-size: 3.4rem; line-height: 1; color: var(--biru); margin-bottom: 16px; }
 .mulai li p { margin-top: 8px; color: var(--tinta-lembut); }
 
-.tanya { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 56px; padding-top: 0; }
+/* Panduan toko */
+.panduan { background: var(--meja); overflow: hidden; }
+.panduan .lebar { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 64px; align-items: center; }
+.panduan ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 32px; margin: 32px 0 0; padding: 0; list-style: none; }
+.panduan li { display: flex; gap: 12px; color: var(--tinta-lembut); font-size: 0.97rem; line-height: 1.45; }
+.panduan li strong { display: block; color: var(--tinta); font-size: 1.05rem; }
+.panduan li .ikon { margin-top: 2px; color: var(--biru); }
+.panduan .nila { background: var(--nila); color: #fff; }
+.panduan .nila:hover { background: var(--nila-tua); }
+.panduan .garis:hover { background: rgb(21 33 63 / 0.07); }
+.panduan .kecil { margin-top: 16px; color: var(--tinta-lembut); }
+.panduan :focus-visible { outline-color: var(--nila); }
+.panduan-lembar { position: relative; display: block; aspect-ratio: 1 / 1.02; }
+.panduan-lembar img { position: absolute; top: 8%; left: 21%; width: 58%; border-radius: 6px; box-shadow: 0 0 0 1px var(--garis), 0 26px 44px -20px rgb(23 42 102 / 0.5); transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.panduan-lembar img:nth-child(1) { transform: translateX(-30%) rotate(-9deg); }
+.panduan-lembar img:nth-child(2) { transform: translateX(30%) rotate(9deg); }
+.panduan-lembar:hover img:nth-child(1) { transform: translateX(-34%) rotate(-11deg); }
+.panduan-lembar:hover img:nth-child(2) { transform: translateX(34%) rotate(11deg); }
+
+.tanya { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 56px; }
 .tanya details { border-top: 1px solid var(--garis); }
 .tanya details:last-child { border-bottom: 1px solid var(--garis); }
 .tanya summary { padding: 18px 36px 18px 0; font-weight: 700; font-size: 1.08rem; cursor: pointer; position: relative; list-style: none; }
@@ -213,6 +232,11 @@ footer { background: var(--tinta); color: #cbd5ec; padding-block: 34px; font-siz
 footer .lebar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 40px; }
 footer p + p { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 
+@media (max-width: 1120px) {
+  .nav .lebar { gap: 16px; }
+  .nav nav { gap: 2px; }
+  .nav nav a { padding: 0 8px; white-space: nowrap; }
+}
 @media (max-width: 1000px) {
   .nav nav { display: none; position: absolute; top: calc(100% + 1px); left: -20px; right: -20px; flex-direction: column; gap: 2px; padding: 10px 20px 16px; background: #fff; border-bottom: 1px solid var(--garis); box-shadow: 0 24px 40px -20px rgb(23 42 102 / 0.4); }
   .nav nav.buka { display: flex; }
@@ -227,8 +251,9 @@ footer p + p { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .pilihan { grid-template-columns: minmax(0, 1fr); margin-top: 8px; }
   .pakai { grid-column: 1; }
   .katalog { columns: 2; }
-  .harga .lebar, .tanya { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .harga .lebar, .panduan .lebar, .tanya { grid-template-columns: minmax(0, 1fr); gap: 44px; }
   .nota { max-width: 480px; }
+  .panduan-lembar { width: 100%; max-width: 560px; margin-inline: auto; }
   .mulai ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tur { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .tur-daftar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -249,7 +274,8 @@ footer p + p { display: flex; flex-wrap: wrap; gap: 8px 24px; }
   .ponsel-deret img:nth-child(-n + 2) { transform: none; }
   .cocok dl, .katalog { columns: 1; grid-template-columns: minmax(0, 1fr); }
   .cocok dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; padding: 12px 0; }
-  .mulai ol { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .mulai ol, .panduan ul { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .panduan ul { gap: 18px; }
   .mulai li { display: grid; grid-template-columns: 54px minmax(0, 1fr); }
   .mulai li::before { grid-row: span 2; font-size: 2.6rem; }
   .nota { padding: 28px 20px 32px; transform: rotate(-0.8deg); font-size: 1rem; }
@@ -261,5 +287,5 @@ footer p + p { display: flex; flex-wrap: wrap; gap: 8px 24px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .adegan, .struk { animation: none; }
-  .adegan, .tumpukan img { transition: none; }
+  .adegan, .tumpukan img, .panduan-lembar img { transition: none; }
 }

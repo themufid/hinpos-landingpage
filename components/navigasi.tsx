@@ -9,6 +9,7 @@ const menu: [string, string, NamaIkon][] = [
   ['#fitur', 'Fitur', 'stok'],
   ['#harga', 'Harga', 'harga'],
   ['#mulai', 'Cara mulai', 'mulai'],
+  ['#panduan', 'Panduan', 'panduan'],
   ['#tanya', 'Tanya jawab', 'tanya'],
 ]
 

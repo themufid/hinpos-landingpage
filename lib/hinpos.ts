@@ -18,6 +18,21 @@ export const unduhan = {
   android: { url: '/unduh/android', ukuran: '4,5 MB' },
 }
 
+/** Salinan promosi/Panduan-Toko-HINPOS.pdf dari repositori aplikasi. Panduan admin tidak boleh ditaruh di sini. */
+export const panduan = {
+  url: '/panduan/Panduan-Toko-HINPOS.pdf',
+  ukuran: '5,8 MB',
+  halaman: 25,
+  isi: [
+    ['mulai', 'Memasang dan mengaktifkan', 'Dari berkas Setup sampai lisensi aktif.'],
+    ['produk', 'Mengisi barang', 'Satu per satu, lewat Excel, dan label barcode.'],
+    ['kasir', 'Melayani pembeli', 'Tunai, transfer, QRIS, kembalian, dan retur.'],
+    ['printer', 'Mencetak struk', 'Menyambungkan printer dan mengatasi struk yang tidak keluar.'],
+    ['laporan', 'Stok dan laporan', 'Stok opname, pembelian, dan cara membaca laba.'],
+    ['hp', 'Karyawan, HP, dan cadangan', 'Akun kasir, kasir tambahan, dan menjaga data toko.'],
+  ] as [NamaIkon, string, string][],
+}
+
 export const HARGA = 'Rp 2.500.000'
 export const WA = 'https://wa.me/6282144137914?text=' + encodeURIComponent('Halo HINAI Tech, saya ingin memakai HINPOS paket Lifetime. Mohon informasinya.')
 
