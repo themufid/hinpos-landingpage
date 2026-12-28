@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { Ikon } from '@/components/ikon'
 import { unduhan } from '@/lib/hinpos'
 
 type DataAgen = { platform: string; getHighEntropyValues(petunjuk: string[]): Promise<{ platformVersion?: string; bitness?: string }> }
@@ -25,10 +26,10 @@ export function TombolUnduh({ kecil = false }: { kecil?: boolean }) {
     windowsLama().then(setLama, () => undefined)
   }, [])
   const url = lama ? unduhan.windowsLama.url : unduhan.windows.url
-  if (kecil) return <a className="tombol kecil" href={url}>Unduh</a>
+  if (kecil) return <a className="tombol kecil" href={url}><Ikon nama="unduh" besar={18} />Unduh</a>
   return (
     <a className="tombol utama" href={url}>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16" /></svg>
+      <Ikon nama="unduh" />
       Unduh untuk Windows
     </a>
   )

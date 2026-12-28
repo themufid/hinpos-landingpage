@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { Ikon } from '@/components/ikon'
 import { layar } from '@/lib/hinpos'
 
 /** Tumpukan layar asli aplikasi. Layar yang dipilih maju ke depan. */
@@ -30,7 +31,7 @@ export function TurLayar() {
               document.getElementById(`tab-${layar[tujuan].id}`)?.focus()
             }}
           >
-            {item.nama}
+            <Ikon nama={item.id} />{item.nama}
           </button>
         ))}
       </div>

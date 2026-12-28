@@ -1,4 +1,6 @@
+import { Ikon } from '@/components/ikon'
 import { MejaKasir } from '@/components/meja-kasir'
+import { Navigasi } from '@/components/navigasi'
 import { TombolUnduh } from '@/components/tombol-unduh'
 import { TurLayar } from '@/components/tur-layar'
 import { fitur, HARGA, tanya, unduhan, usaha, WA } from '@/lib/hinpos'
@@ -9,19 +11,7 @@ export default function Page() {
   return (
     <>
       <a className="lompat" href="#isi">Langsung ke isi</a>
-      <header className="nav">
-        <div className="lebar">
-          <a href="#beranda"><img src="/logo-hinpos.png" alt="HINPOS, ke atas halaman" width={796} height={282} /></a>
-          <nav aria-label="Menu utama">
-            <a href="#layar">Tampilan</a>
-            <a href="#fitur">Fitur</a>
-            <a href="#harga">Harga</a>
-            <a href="#mulai">Cara mulai</a>
-            <a href="#tanya">Tanya jawab</a>
-          </nav>
-          <TombolUnduh kecil />
-        </div>
-      </header>
+      <Navigasi />
 
       <main id="isi">
         <section className="hero" id="beranda">
@@ -31,13 +21,13 @@ export default function Page() {
               <p>Dari warung sampai bengkel, dari kafe sampai laundry. HINPOS mencatat penjualan, stok, dan laporan di komputer Anda, dan bisa dibuka dari HP.</p>
               <div className="aksi">
                 <TombolUnduh />
-                <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer">Tanya lewat WhatsApp</a>
+                <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer"><Ikon nama="wa" />Tanya lewat WhatsApp</a>
               </div>
               <p className="kecil">Versi {unduhan.versi}, gratis diunduh, aktif setelah lisensi dibayar.</p>
               <ul className="edisi">
                 <li><a href={unduhan.windows.url}>Windows 10 dan 11</a> ({unduhan.windows.ukuran})</li>
                 <li><a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1, atau 32-bit</a> ({unduhan.windowsLama.ukuran})</li>
-                <li>Android 5.1 ke atas, dipakai bersama komputer utama</li>
+                <li><a href={unduhan.android.url}>Android 5.1 ke atas</a> ({unduhan.android.ukuran}), dipakai bersama komputer utama</li>
               </ul>
             </div>
             <MejaKasir />
@@ -46,8 +36,26 @@ export default function Page() {
 
         <section className="lebar bagian" id="layar">
           <h2>Ini tampilan aslinya</h2>
-          <p className="pengantar">Semua gambar diambil langsung dari HINPOS dengan toko dan angka contoh.</p>
+          <p className="pengantar">Semua gambar diambil langsung dari HINPOS {unduhan.versi} dengan toko dan angka contoh.</p>
           <TurLayar />
+        </section>
+
+        <section className="bagian ponsel" id="hp">
+          <div className="lebar">
+            <div>
+              <h2>Di HP, menunya sama</h2>
+              <p className="pengantar">Pindai QR dari komputer utama, lalu masuk dengan akun karyawan. Penjualan dari HP langsung tercatat di komputer toko.</p>
+              <ul>
+                <li><Ikon nama="hp" /><span><strong>Android</strong> memakai aplikasi APK, mulai versi 5.1.</span></li>
+                <li><Ikon nama="dasbor" /><span><strong>iPhone dan tablet</strong> cukup lewat browser, tanpa memasang apa pun.</span></li>
+                <li><Ikon nama="karyawan" /><span><strong>Izin tiap karyawan</strong> tetap berlaku di semua perangkat.</span></li>
+              </ul>
+              <div className="aksi"><a className="tombol garis" href={unduhan.android.url}><Ikon nama="unduh" />Unduh untuk Android</a></div>
+            </div>
+            <div className="ponsel-deret">
+              {[['hp-menu', 'Menu HINPOS di HP'], ['hp-kasir', 'Kasir HINPOS di HP'], ['hp-dasbor', 'Dasbor HINPOS di HP']].map(([id, alt]) => <img key={id} src={`/layar/${id}.webp`} alt={alt} width={780} height={1600} loading="lazy" />)}
+            </div>
+          </div>
         </section>
 
         <section className="bagian cocok" aria-labelledby="judul-cocok">
@@ -55,7 +63,7 @@ export default function Page() {
             <h2 id="judul-cocok">Dipakai sesuai cara usaha Anda</h2>
             <p className="pengantar">Jual barang, jual jasa, atau keduanya. Usaha rumahan sampai yang punya beberapa kasir.</p>
             <dl>
-              {usaha.map(({ nama, pakai }) => <div key={nama}><dt>{nama}</dt><dd>{pakai}</dd></div>)}
+              {usaha.map(({ nama, ikon, pakai }) => <div key={nama}><dt><Ikon nama={ikon} />{nama}</dt><dd>{pakai}</dd></div>)}
             </dl>
             <p className="pengantar">Usaha Anda tidak ada di daftar? Selama ada yang dijual dan dibayar, HINPOS bisa mencatatnya.</p>
           </div>
@@ -67,7 +75,7 @@ export default function Page() {
           <div className="katalog">
             {fitur.map((kelompok) => (
               <section key={kelompok.judul}>
-                <h3>{kelompok.judul}</h3>
+                <h3><Ikon nama={kelompok.ikon} besar={24} />{kelompok.judul}</h3>
                 <dl>{kelompok.isi.map(([nama, teks]) => <div key={nama}><dt>{nama}</dt><dd>{teks}</dd></div>)}</dl>
               </section>
             ))}
@@ -81,7 +89,7 @@ export default function Page() {
               <p className="pengantar">Satu harga untuk semua jenis usaha. Tidak ada tagihan bulanan dan tidak ada tanggal kedaluwarsa.</p>
               <div className="aksi">
                 <TombolUnduh />
-                <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer">Pesan lewat WhatsApp</a>
+                <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer"><Ikon nama="wa" />Pesan lewat WhatsApp</a>
               </div>
               <p className="kecil">Pembayaran lewat QRIS HINAI Tech yang tampil di menu Langganan.</p>
             </div>
@@ -126,7 +134,7 @@ export default function Page() {
             <h2>Pasang hari ini, lihat sendiri isinya.</h2>
             <div className="aksi">
               <TombolUnduh />
-              <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer">Tanya lewat WhatsApp</a>
+              <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer"><Ikon nama="wa" />Tanya lewat WhatsApp</a>
             </div>
           </div>
         </section>
@@ -134,7 +142,7 @@ export default function Page() {
 
       <footer>
         <div className="lebar">
-          <p>HINPOS dibuat oleh <a href="https://hinaitech.com/">HINAI Tech</a>, PT Heroic Inovasi Nusantara.</p>
+          <p>© {new Date().getFullYear()} <a href="https://hinaitech.com/">HINAI Tech</a>, PT Heroic Inovasi Nusantara.</p>
           <p><a href={unduhan.windows.url}>Windows 10 dan 11</a> <a href={unduhan.windowsLama.url}>Windows 7, 8, 8.1</a> <a href={unduhan.android.url}>Android (APK)</a> <a href={WA} target="_blank" rel="noopener noreferrer">WhatsApp</a></p>
         </div>
       </footer>

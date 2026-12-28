@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useRef, useState } from 'react'
+import { Ikon } from '@/components/ikon'
 import { usaha } from '@/lib/hinpos'
 
 const angka = (nilai: number) => nilai.toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.')
@@ -46,7 +47,7 @@ export function MejaKasir() {
           <div className="alas" aria-hidden="true" />
 
           <div className="kotak hp">
-            <img className="depan" src="/layar/hp-dasbor.webp" alt="Dasbor HINPOS di HP" width={585} height={1200} />
+            <img className="depan" src="/layar/hp-dasbor.webp" alt="Dasbor HINPOS di HP" width={780} height={1600} />
             <i className="kanan" /><i className="kiri" /><i className="atas" />
           </div>
 
@@ -84,8 +85,8 @@ export function MejaKasir() {
       <div className="pilihan" id="usaha">
         <p id="label-usaha">Usaha Anda apa? Pilih, lalu lihat struknya.</p>
         <div role="group" aria-labelledby="label-usaha">
-          {usaha.map(({ nama }, urutan) => (
-            <button type="button" key={nama} aria-pressed={urutan === pilih} onClick={() => setPilih(urutan)}>{nama}</button>
+          {usaha.map(({ nama, ikon }, urutan) => (
+            <button type="button" key={nama} aria-pressed={urutan === pilih} onClick={() => setPilih(urutan)}><Ikon nama={ikon} besar={18} />{nama}</button>
           ))}
         </div>
         <p className="pakai" aria-live="polite">{pakai}</p>
