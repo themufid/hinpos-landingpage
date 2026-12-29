@@ -91,7 +91,7 @@ export default function Page() {
                 <TombolUnduh />
                 <a className="tombol garis" href={WA} target="_blank" rel="noopener noreferrer"><Ikon nama="wa" />Pesan lewat WhatsApp</a>
               </div>
-              <p className="kecil">Pembayaran lewat QRIS HINAI Tech yang tampil di menu Langganan.</p>
+              <p className="kecil">Bayar langsung dari menu Langganan di aplikasi. Paket aktif sendiri setelah pembayaran diterima.</p>
             </div>
             <div className="nota">
               <strong>HINPOS</strong>
@@ -119,8 +119,8 @@ export default function Page() {
           <ol>
             <li><h3>Unduh dan pasang</h3><p>Buka berkas Setup di komputer yang akan jadi kasir utama.</p></li>
             <li><h3>Buat toko</h3><p>Isi nama usaha, jenisnya, dan akun pemilik.</p></li>
-            <li><h3>Bayar lisensi</h3><p>Buka Langganan, pilih Lifetime, bayar lewat QRIS, lalu kirim buktinya lewat WhatsApp.</p></li>
-            <li><h3>Aktif, mulai berjualan</h3><p>Setelah pembayaran dikonfirmasi, HINPOS aktif sendiri selama komputer tersambung internet. Tanpa internet, tempel kode yang kami kirim.</p></li>
+            <li><h3>Bayar lisensi</h3><p>Buka Langganan, pilih Lifetime, lalu bayar dari sana.</p></li>
+            <li><h3>Aktif, mulai berjualan</h3><p>Setelah pembayaran diterima, HINPOS aktif sendiri selama komputer tersambung internet. Tanpa internet, tempel kode yang kami kirim.</p></li>
           </ol>
         </section>
 

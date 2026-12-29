@@ -1,7 +1,7 @@
 import type { NamaIkon } from '@/components/ikon'
 
 /** Setiap ada rilis baru: taruh kedua Setup.exe di folder unduhan, ganti VERSI, lalu push. */
-const VERSI = '2.5.2'
+const VERSI = '2.6.0'
 const FOLDER = 'https://raw.githubusercontent.com/themufid/hinpos-landingpage/main/unduhan'
 
 /** Berkas di balik alamat /unduh/... */
@@ -21,7 +21,7 @@ export const unduhan = {
 /** Salinan promosi/Panduan-Toko-HINPOS.pdf dari repositori aplikasi. Panduan admin tidak boleh ditaruh di sini. */
 export const panduan = {
   url: '/panduan/Panduan-Toko-HINPOS.pdf',
-  ukuran: '5,8 MB',
+  ukuran: '5,6 MB',
   halaman: 25,
   isi: [
     ['mulai', 'Memasang dan mengaktifkan', 'Dari berkas Setup sampai lisensi aktif.'],
@@ -129,6 +129,7 @@ export const layar: { id: NamaIkon; nama: string; teks: string }[] = [
 export const tanya: [string, string][] = [
   ['Komputer dan HP seperti apa yang bisa dipakai?', 'Windows 7, 8, 8.1, 10, dan 11. Untuk Windows 7, 8, 8.1, atau Windows 32-bit ada installer tersendiri dengan fitur yang sama. HP Android mulai versi 5.1, dan iPhone lewat Safari.'],
   ['Apakah unduhannya gratis?', 'Ya, siapa pun bisa mengunduh dan memasangnya. Untuk dipakai berjualan, aplikasi perlu diaktifkan dengan lisensi yang dibayar sekali.'],
+  ['Bagaimana cara membayar lisensinya?', 'Buka menu Langganan di aplikasi, pilih paket, lalu bayar. Setelah pembayaran diterima, HINPOS aktif sendiri. Komputernya perlu tersambung internet saat itu.'],
   ['Usaha saya bukan toko atau rumah makan. Bisa pakai?', 'Bisa. Jasa seperti laundry, salon, bengkel, atau fotokopi dicatat sebagai produk tanpa stok. Barang dan jasa bisa masuk dalam satu nota.'],
   ['Apakah semua fitur tampil sekaligus?', 'Saat membuat toko, Anda memilih jenis usahanya. Usaha makanan mendapat menu meja dan dapur, sedangkan usaha barang mendapat menu pembelian, barcode, dan stok opname. Fitur lainnya tampil untuk semua.'],
   ['Harus selalu tersambung internet?', 'Tidak. Data tersimpan di komputer toko Anda dan kasir tetap jalan tanpa internet. HP dan kasir tambahan cukup memakai Wi-Fi yang sama.'],
