@@ -1,7 +1,7 @@
 import type { NamaIkon } from '@/components/ikon'
 
 /** Setiap ada rilis baru: taruh kedua Setup.exe di folder unduhan, ganti VERSI, lalu push. */
-const VERSI = '2.6.2'
+const VERSI = '2.6.4'
 const FOLDER = 'https://raw.githubusercontent.com/themufid/hinpos-landingpage/main/unduhan'
 
 /** Berkas di balik alamat /unduh/... */
