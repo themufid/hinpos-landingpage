@@ -1,7 +1,7 @@
 import type { NamaIkon } from '@/components/ikon'
 
 /** Setiap ada rilis baru: taruh kedua Setup.exe di folder unduhan, ganti VERSI, lalu push. */
-const VERSI = '2.6.1'
+const VERSI = '2.6.2'
 const FOLDER = 'https://raw.githubusercontent.com/themufid/hinpos-landingpage/main/unduhan'
 
 /** Berkas di balik alamat /unduh/... */
@@ -132,6 +132,7 @@ export const tanya: [string, string][] = [
   ['Bagaimana cara membayar lisensinya?', 'Buka menu Langganan di aplikasi, pilih paket, lalu bayar. Setelah pembayaran diterima, HINPOS aktif sendiri. Komputernya perlu tersambung internet saat itu.'],
   ['Usaha saya bukan toko atau rumah makan. Bisa pakai?', 'Bisa. Jasa seperti laundry, salon, bengkel, atau fotokopi dicatat sebagai produk tanpa stok. Barang dan jasa bisa masuk dalam satu nota.'],
   ['Apakah semua fitur tampil sekaligus?', 'Saat membuat toko, Anda memilih jenis usahanya. Usaha makanan mendapat menu meja dan dapur, sedangkan usaha barang mendapat menu pembelian, barcode, dan stok opname. Fitur lainnya tampil untuk semua.'],
+  ['Apakah aplikasi Android bisa dipakai tanpa komputer?', 'Tidak. Aplikasi Android menjadi kasir tambahan dari satu komputer Windows yang menyimpan data toko. Setelah dipasang, pindai QR di Pengaturan pada komputer itu, lalu masuk dengan akun toko.'],
   ['Harus selalu tersambung internet?', 'Tidak. Data tersimpan di komputer toko Anda dan kasir tetap jalan tanpa internet. HP dan kasir tambahan cukup memakai Wi-Fi yang sama.'],
   ['Apa bisa dibuka di iPhone?', 'Bisa. Pindai QR di Pengaturan pada komputer utama, lalu simpan ke Layar Utama. Komputer utama harus menyala.'],
   ['Satu lisensi untuk berapa perangkat?', 'Satu komputer utama. Kasir tambahan dan HP yang tersambung ke komputer itu ikut aktif. Bila komputernya diganti, hubungi kami untuk kode baru.'],
